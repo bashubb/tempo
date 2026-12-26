@@ -30,7 +30,7 @@
 <link rel="preload" href="../../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/landing.css?v=56">
 <link rel="stylesheet" href="../../assets/tempo.css?v=36">
-<link rel="stylesheet" href="../../assets/tool.css?v=12">
+<link rel="stylesheet" href="../../assets/tool.css?v=14">
 <style>.doc-body a.btn{color:var(--btn-fg,var(--bg))}.doc-head .sub{margin-top:12px;font-size:14px;color:var(--muted)}.doc-related li a strong{display:block}.doc-related li a span{display:block;margin-top:4px;font-size:14px;line-height:20px;font-weight:400;color:var(--muted)}.doc-body .app-cta{margin-top:48px;padding:32px;border-radius:24px;background:var(--accent);color:var(--on-accent)}.doc-body .app-cta img{border-radius:14px}.doc-body .app-cta p{margin:16px 0 0;color:var(--on-accent)}.doc-body .app-cta .cta-head{font-size:28px;line-height:34px;font-weight:700;letter-spacing:-0.02em}.doc-body .app-cta a.btn{margin-top:24px;background:var(--on-accent);color:var(--accent)}.doc-body .app-cta+p{margin-top:24px}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Script timer and video length fitter", "description": "Paste your script to see how long it takes to read aloud, then fit your video to a target length and see the speed the other parts need.", "url": "https://bashubb.com/tempo/tools/script-timer/", "image": "https://bashubb.com/tempo/assets/og/script-timer.jpg", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "publisher": {"@type": "Organization", "name": "bashubb", "url": "https://bashubb.com/"}}</script>
 </head>
@@ -66,14 +66,15 @@
 </section>
 <section class="doc-body">
   <div class="wrap doc">
-  <div class="tool">
+  <div class="tool"><div class="tool-art"><svg class="art" viewBox="0 0 320 180" role="img" aria-label="A script page next to a stopwatch and a bar of video sections"><rect class="f2" x="22" y="14" width="104" height="132" rx="10" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><path class="ln" d="M38 40h72M38 56h72M38 72h56M38 88h72M38 104h48"/><circle class="ring" cx="224" cy="78" r="46"/><circle class="ringfill" cx="224" cy="78" r="46" stroke-dasharray="190 290" transform="rotate(-90 224 78)"/><rect class="acc" x="212" y="18" width="24" height="8" rx="3"/><path class="ln" d="M224 78V50M224 78l16 10"/><text class="txt" x="224" y="150" text-anchor="middle">0:45 read aloud</text><rect class="f2" x="22" y="160" width="84" height="12" rx="6"/><rect class="acc" x="112" y="160" width="100" height="12" rx="6"/><rect class="f2" x="218" y="160" width="80" height="12" rx="6"/></svg><ol class="art-steps"><li><b>1</b><span>Paste your script</span></li><li><b>2</b><span>See how long it runs</span></li><li><b>3</b><span>Fit it to a target length</span></li></ol></div>
+
     <div class="tool-card">
       <h2>1. How long is my script?</h2>
       <label for="script">Your script</label>
       <textarea id="script" placeholder="Paste or type your script here"></textarea>
       <div class="row" style="margin-top:12px">
-        <div><label for="wpm">Speaking pace <span class="hint">(words per minute)</span></label>
-        <input id="wpm" type="number" inputmode="numeric" min="40" max="400" value="150" aria-describedby="wpm-err"><p class="err" id="wpm-err" role="alert"></p></div>
+        <div><label for="wpm"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-6"/></svg>Speaking pace <span class="hint">(words per minute)</span></label>
+        <span class="fld" data-unit="wpm"><input id="wpm" type="number" inputmode="numeric" min="40" max="400" value="150" aria-describedby="wpm-err"></span><p class="err" id="wpm-err" role="alert"></p></div>
       </div>
       <p class="muted">Read one paragraph aloud with a timer to find your own pace, then type it here.</p>
       <div id="script-out" hidden>
@@ -87,8 +88,8 @@
       <h2>2. Fit your video to a target length</h2>
       <p class="muted">Add the parts of your recording. Tick <strong>Keep at 1×</strong> for parts that must stay at normal speed, such as talking. The rest share the change.</p>
       <div class="row">
-        <div><label for="seg-name">Part name</label><input id="seg-name" type="text" placeholder="Intro"></div>
-        <div><label for="seg-time">Length <span class="hint">(90 or 1:30)</span></label><input id="seg-time" type="text" inputmode="text" placeholder="1:30" aria-describedby="seg-err"></div>
+        <div><label for="seg-name"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="8" cy="9" r="1.5"/></svg>Part name</label><input id="seg-name" type="text" placeholder="Intro"></div>
+        <div><label for="seg-time"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Length <span class="hint">(90 or 1:30)</span></label><input id="seg-time" type="text" inputmode="text" placeholder="1:30" aria-describedby="seg-err"></div>
       </div>
       <label class="check" for="seg-keep"><input id="seg-keep" type="checkbox"> Keep at 1×</label>
       <p class="err" id="seg-err" role="alert"></p>
@@ -97,7 +98,7 @@
         <table><thead><tr><th>Part</th><th class="num">Length</th><th></th></tr></thead><tbody id="rows"></tbody></table>
       </div>
       <div style="margin-top:16px;max-width:260px">
-        <label for="target">Target length <span class="hint">(90 or 1:30)</span></label>
+        <label for="target"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Target length <span class="hint">(90 or 1:30)</span></label>
         <input id="target" type="text" inputmode="text" placeholder="1:00" aria-describedby="target-err"><p class="err" id="target-err" role="alert"></p>
       </div>
       <div id="plan-out" hidden role="status" aria-live="polite" style="margin-top:16px">

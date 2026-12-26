@@ -30,7 +30,7 @@
 <link rel="preload" href="../../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/landing.css?v=56">
 <link rel="stylesheet" href="../../assets/tempo.css?v=36">
-<link rel="stylesheet" href="../../assets/tool.css?v=1">
+<link rel="stylesheet" href="../../assets/tool.css?v=14">
 <style>.doc-body a.btn{color:var(--btn-fg,var(--bg))}.doc-head .sub{margin-top:12px;font-size:14px;color:var(--muted)}.doc-related li a strong{display:block}.doc-related li a span{display:block;margin-top:4px;font-size:14px;line-height:20px;font-weight:400;color:var(--muted)}.doc-body .app-cta{margin-top:48px;padding:32px;border-radius:24px;background:var(--accent);color:var(--on-accent)}.doc-body .app-cta img{border-radius:14px}.doc-body .app-cta p{margin:16px 0 0;color:var(--on-accent)}.doc-body .app-cta .cta-head{font-size:28px;line-height:34px;font-weight:700;letter-spacing:-0.02em}.doc-body .app-cta a.btn{margin-top:24px;background:var(--on-accent);color:var(--accent)}.doc-body .app-cta+p{margin-top:24px}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free online teleprompter", "description": "Paste your script and read it from a scrolling teleprompter: set speed and size, mirror the text and go full screen. Free and private.", "url": "https://bashubb.com/tempo/tools/teleprompter/", "image": "https://bashubb.com/tempo/assets/og/teleprompter.jpg", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "publisher": {"@type": "Organization", "name": "bashubb", "url": "https://bashubb.com/"}}</script>
 </head>
@@ -66,14 +66,15 @@
 </section>
 <section class="doc-body">
   <div class="wrap doc">
-  <div class="tool">
+  <div class="tool"><div class="tool-art"><svg class="art" viewBox="0 0 320 180" role="img" aria-label="A camera above a scrolling script with the current line highlighted"><rect class="f2" x="128" y="8" width="64" height="30" rx="8" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><circle class="acc" cx="160" cy="23" r="10"/><circle class="on" cx="160" cy="23" r="4" style="fill:var(--tn)"/><rect class="f1" x="60" y="48" width="200" height="124" rx="14"/><path class="ln" style="stroke-opacity:.2" d="M84 66h152"/><path class="ln" style="stroke-opacity:.35" d="M84 86h120"/><path class="wave" style="stroke-width:6" d="M84 110h152"/><path class="ln" style="stroke-opacity:.35" d="M84 134h132"/><path class="ln" style="stroke-opacity:.2" d="M84 154h100"/><path class="arrow" d="M274 70v70M264 128l10 12 10-12"/></svg><ol class="art-steps"><li><b>1</b><span>Paste your script</span></li><li><b>2</b><span>Set speed and size</span></li><li><b>3</b><span>Read it while you film</span></li></ol></div>
+
     <div class="tool-card">
       <label for="script">Your script</label>
       <textarea id="script" placeholder="Paste or type your script here" aria-describedby="script-err"></textarea>
       <p class="err" id="script-err" role="alert"></p>
       <div class="row" style="margin-top:12px">
-        <div><label for="speed">Speed <span class="hint">(<span id="level">4</span> of 10)</span></label><input id="speed" type="range" min="1" max="10" value="4" style="width:100%;min-height:32px"></div>
-        <div><label for="size">Text size <span class="hint">(px)</span></label><input id="size" type="range" min="28" max="120" value="56" style="width:100%;min-height:32px"></div>
+        <div><label for="speed"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-6"/></svg>Speed <span class="hint">(<span id="level">4</span> of 10)</span></label><input id="speed" type="range" min="1" max="10" value="4" style="width:100%;min-height:32px"></div>
+        <div><label for="size"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M12 6v13M9 19h6"/></svg>Text size <span class="hint">(px)</span></label><input id="size" type="range" min="28" max="120" value="56" style="width:100%;min-height:32px"></div>
       </div>
       <label class="check" for="mirror"><input id="mirror" type="checkbox"> Mirror the text <span class="hint">(for a prompter glass)</span></label>
       <button type="button" id="start" class="primary"><span>Start prompter</span></button>
